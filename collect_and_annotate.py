@@ -37,7 +37,7 @@ LOG = logging.getLogger("collect_and_annotate")
 
 USER_AGENT = (
     "PCBDatasetResearchBot/1.0 (educational AI internship project; "
-    "contact: set-your-email@example.com)"
+    "contact: anushkachavare25@gmail.com)"
 )
 
 # Canonical class name -> Grounding DINO text prompt(s).
@@ -382,17 +382,43 @@ class AnnotateConfig:
     """Settings for Grounding DINO + SAM auto-labelling."""
 
     data_dir: Path
-    dino_model: str = "IDEA-Research/grounding-dino-tiny"
+    dino_model: str = "IDEA-Research/grounding-dino-base"
     sam_model: str = "facebook/sam-vit-base"
-    box_threshold: float = 0.30
-    text_threshold: float = 0.25
+    box_threshold: float = 0.25
+    text_threshold: float = 0.20
     nms_iou: float = 0.5
-    max_box_frac: float = 0.35   # drop boxes covering > 35% of the image
-    min_box_px: float = 2.0
-    max_dets: int = 150
+    cross_class_iou: float = 0.7  # same box, two classes -> keep the best
+    max_box_frac: float = 0.15   # a single component never covers > 15%
+    min_box_px: float = 4.0
+    max_dets: int = 200
+    tile: int = 1024             # 0 disables tiling
+    tile_overlap: float = 0.25
     use_sam: bool = True
     sam_batch: int = 32
     device: str | None = None
+
+
+def tile_windows(h: int, w: int, tile: int, overlap: float
+                 ) -> list[tuple[int, int, int, int]]:
+    """Overlapping ``tile`` x ``tile`` windows covering an image (x0,y0,x1,y1).
+
+    The full image is always included as well, so that components larger
+    than the overlap are still seen whole at least once.
+    """
+    windows = [(0, 0, w, h)]
+    if tile <= 0 or max(h, w) <= tile * 1.2:
+        return windows
+    step = max(1, int(tile * (1 - overlap)))
+
+    def starts(size):
+        if size <= tile:
+            return [0]
+        pos = list(range(0, size - tile, step)) + [size - tile]
+        return sorted(set(pos))
+    for y0 in starts(h):
+        for x0 in starts(w):
+            windows.append((x0, y0, min(x0 + tile, w), min(y0 + tile, h)))
+    return windows
 
 
 def map_label(text: str) -> str | None:
@@ -468,43 +494,79 @@ class ZeroShotAnnotator:
         labels = res.get("text_labels", res.get("labels"))
         return res["boxes"], res["scores"], labels
 
+    def _detect_window(self, crop: np.ndarray, prompt: str):
+        """Run Grounding DINO for one prompt on one crop."""
+        inputs = self.dino_proc(images=crop, text=prompt,
+                                return_tensors="pt").to(self.device)
+        with self.torch.no_grad():
+            outputs = self.dino(**inputs)
+        boxes, scores, _ = self._postprocess(outputs, inputs,
+                                             crop.shape[:2])
+        return boxes.cpu(), scores.cpu()
+
     def detect(self, image_rgb: np.ndarray):
-        """Return (boxes_xyxy [N,4], scores [N], class_names [N])."""
+        """Return (boxes_xyxy [N,4], scores [N], class_names [N]).
+
+        Small-object strategy: every class is prompted separately (no
+        phrase mixing between classes) on the full image *and* on
+        overlapping tiles, so 0402/0603 parts are not shrunk to a few
+        pixels by the 800 px model input. Detections cut by an inner tile
+        border are discarded (the neighbouring tile sees them whole); the
+        rest are merged with per-class NMS and then cross-class NMS.
+        """
         torch = self.torch
-        from torchvision.ops import batched_nms
+        from torchvision.ops import batched_nms, nms
 
         h, w = image_rgb.shape[:2]
-        inputs = self.dino_proc(images=image_rgb, text=self.prompt,
-                                return_tensors="pt").to(self.device)
-        with torch.no_grad():
-            outputs = self.dino(**inputs)
-        boxes, scores, texts = self._postprocess(outputs, inputs, (h, w))
-        boxes, scores = boxes.cpu(), scores.cpu()
-
-        keep_idx, names = [], []
-        for i, text in enumerate(texts):
-            cls = map_label(text)
-            if cls is None:
-                continue
-            x1, y1, x2, y2 = boxes[i].tolist()
-            bw, bh = x2 - x1, y2 - y1
-            if bw < self.cfg.min_box_px or bh < self.cfg.min_box_px:
-                continue
-            if bw * bh > self.cfg.max_box_frac * w * h:
-                continue  # usually the whole board, not a component
-            keep_idx.append(i)
-            names.append(cls)
-        if not keep_idx:
+        windows = tile_windows(h, w, self.cfg.tile, self.cfg.tile_overlap)
+        all_boxes, all_scores, all_cls = [], [], []
+        for cls_idx, prompts in enumerate(CLASS_PROMPTS.values()):
+            prompt = " ".join(f"{p}." for p in prompts)
+            for (x0, y0, x1, y1) in windows:
+                boxes, scores = self._detect_window(
+                    image_rgb[y0:y1, x0:x1], prompt)
+                if not len(boxes):
+                    continue
+                full = (x0, y0, x1, y1) == (0, 0, w, h)
+                if not full:
+                    m = 2.0  # px tolerance for "touches an inner border"
+                    cut = torch.zeros(len(boxes), dtype=torch.bool)
+                    if x0 > 0:
+                        cut |= boxes[:, 0] < m
+                    if y0 > 0:
+                        cut |= boxes[:, 1] < m
+                    if x1 < w:
+                        cut |= boxes[:, 2] > (x1 - x0) - m
+                    if y1 < h:
+                        cut |= boxes[:, 3] > (y1 - y0) - m
+                    boxes, scores = boxes[~cut], scores[~cut]
+                boxes = boxes + torch.tensor([x0, y0, x0, y0],
+                                             dtype=boxes.dtype)
+                all_boxes.append(boxes)
+                all_scores.append(scores)
+                all_cls.append(torch.full((len(boxes),), cls_idx))
+        if not all_boxes:
             return np.zeros((0, 4)), np.zeros(0), []
-        boxes, scores = boxes[keep_idx], scores[keep_idx]
-        class_ids = torch.tensor(
-            [list(CLASS_PROMPTS).index(n) for n in names])
-        keep = batched_nms(boxes, scores, class_ids, self.cfg.nms_iou)
-        keep = keep[: self.cfg.max_dets]
+        boxes = torch.cat(all_boxes)
+        scores = torch.cat(all_scores)
+        cls = torch.cat(all_cls)
         boxes[:, 0::2] = boxes[:, 0::2].clamp(0, w)
         boxes[:, 1::2] = boxes[:, 1::2].clamp(0, h)
+
+        bw = boxes[:, 2] - boxes[:, 0]
+        bh = boxes[:, 3] - boxes[:, 1]
+        ok = ((bw >= self.cfg.min_box_px) & (bh >= self.cfg.min_box_px)
+              & (bw * bh <= self.cfg.max_box_frac * w * h))
+        boxes, scores, cls = boxes[ok], scores[ok], cls[ok]
+        if not len(boxes):
+            return np.zeros((0, 4)), np.zeros(0), []
+        keep = batched_nms(boxes, scores, cls, self.cfg.nms_iou)
+        boxes, scores, cls = boxes[keep], scores[keep], cls[keep]
+        keep = nms(boxes, scores, self.cfg.cross_class_iou)
+        keep = keep[: self.cfg.max_dets]
+        names = list(CLASS_PROMPTS)
         return (boxes[keep].numpy(), scores[keep].numpy(),
-                [names[k] for k in keep.tolist()])
+                [names[int(c)] for c in cls[keep]])
 
     def segment(self, image_rgb: np.ndarray, boxes: np.ndarray
                 ) -> list[np.ndarray]:
@@ -756,11 +818,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                            default=DEFAULT_COMMONS_CATEGORIES)
             p.add_argument("--headful", action="store_true")
         if name in ("annotate", "all"):
-            p.add_argument("--box-threshold", type=float, default=0.30)
-            p.add_argument("--text-threshold", type=float, default=0.25)
+            p.add_argument("--box-threshold", type=float, default=0.25)
+            p.add_argument("--text-threshold", type=float, default=0.20)
+            p.add_argument("--tile", type=int, default=1024,
+                           help="tile size for small parts (0 = off)")
             p.add_argument("--no-sam", action="store_true")
             p.add_argument("--dino-model",
-                           default="IDEA-Research/grounding-dino-tiny")
+                           default="IDEA-Research/grounding-dino-base")
             p.add_argument("--sam-model", default="facebook/sam-vit-base")
         if name == "validate":
             p.add_argument("--ann", type=Path, default=None)
@@ -784,6 +848,7 @@ def main(argv: list[str] | None = None) -> int:
                                 sam_model=args.sam_model,
                                 box_threshold=args.box_threshold,
                                 text_threshold=args.text_threshold,
+                                tile=args.tile,
                                 use_sam=not args.no_sam))
     if args.cmd in ("validate", "all", "annotate"):
         ann = getattr(args, "ann", None) or args.out / "annotations.json"

@@ -1,0 +1,476 @@
+=== bbox_area_stats ===
+{
+ "scope": "all",
+ "overall": {
+  "count": 1330,
+  "area_px": {
+   "p1": 1714.1,
+   "p5": 3267.7,
+   "p25": 8703.87,
+   "p50": 23081.29,
+   "p75": 66840.84,
+   "p95": 265436.15,
+   "p99": 400778.26,
+   "min": 823.31,
+   "max": 463680.17,
+   "mean": 57390.18
+  },
+  "relative_area": {
+   "p1": 0.0007598,
+   "p5": 0.0012534,
+   "p25": 0.0031354,
+   "p50": 0.0084372,
+   "p75": 0.0224708,
+   "p95": 0.098316,
+   "p99": 0.1352072,
+   "min": 0.0002712,
+   "max": 0.1468845,
+   "mean": 0.0210134
+  },
+  "sqrt_area_px": {
+   "p1": 41.4,
+   "p5": 57.16,
+   "p25": 93.29,
+   "p50": 151.93,
+   "p75": 258.54,
+   "p95": 515.2,
+   "p99": 633.07,
+   "min": 28.69,
+   "max": 680.94,
+   "mean": 195.05
+  }
+ },
+ "per_category": {
+  "ic_chip": {
+   "count": 709,
+   "area_px": {
+    "p1": 1653.66,
+    "p5": 3160.31,
+    "p25": 8594.1,
+    "p50": 23395.16,
+    "p75": 52667.51,
+    "p95": 270698.85,
+    "p99": 393315.27,
+    "min": 823.31,
+    "max": 463680.17,
+    "mean": 53768.49
+   },
+   "relative_area": {
+    "p1": 0.0007972,
+    "p5": 0.0013911,
+    "p25": 0.0030583,
+    "p50": 0.0083317,
+    "p75": 0.0187675,
+    "p95": 0.0993255,
+    "p99": 0.1317481,
+    "min": 0.0003264,
+    "max": 0.1468845,
+    "mean": 0.0196313
+   },
+   "sqrt_area_px": {
+    "p1": 40.67,
+    "p5": 56.22,
+    "p25": 92.7,
+    "p50": 152.95,
+    "p75": 229.49,
+    "p95": 520.25,
+    "p99": 627.15,
+    "min": 28.69,
+    "max": 680.94,
+    "mean": 188.75
+   }
+  },
+  "connector": {
+   "count": 406,
+   "area_px": {
+    "p1": 1755.65,
+    "p5": 3161.17,
+    "p25": 6518.03,
+    "p50": 14682.58,
+    "p75": 42809.11,
+    "p95": 165312.74,
+    "p99": 302381.32,
+    "min": 849.83,
+    "max": 449906.66,
+    "mean": 38894.82
+   },
+   "relative_area": {
+    "p1": 0.0006136,
+    "p5": 0.0010567,
+    "p25": 0.0022075,
+    "p50": 0.0056617,
+    "p75": 0.0155514,
+    "p95": 0.0549039,
+    "p99": 0.1282248,
+    "min": 0.0002712,
+    "max": 0.1463145,
+    "mean": 0.0144166
+   },
+   "sqrt_area_px": {
+    "p1": 41.9,
+    "p5": 56.22,
+    "p25": 80.73,
+    "p50": 121.17,
+    "p75": 206.9,
+    "p95": 406.59,
+    "p99": 549.89,
+    "min": 29.15,
+    "max": 670.75,
+    "mean": 160.8
+   }
+  },
+  "resistor": {
+   "count": 191,
+   "area_px": {
+    "p1": 3378.31,
+    "p5": 5116.46,
+    "p25": 21829.27,
+    "p50": 76144.71,
+    "p75": 164878.74,
+    "p95": 338613.4,
+    "p99": 420569.73,
+    "min": 3268.29,
+    "max": 432770.48,
+    "mean": 109949.24
+   },
+   "relative_area": {
+    "p1": 0.0010739,
+    "p5": 0.0016072,
+    "p25": 0.0075469,
+    "p50": 0.0267189,
+    "p75": 0.0638905,
+    "p95": 0.1262634,
+    "p99": 0.1435674,
+    "min": 0.001039,
+    "max": 0.1465357,
+    "mean": 0.0401118
+   },
+   "sqrt_area_px": {
+    "p1": 58.12,
+    "p5": 71.53,
+    "p25": 147.75,
+    "p50": 275.94,
+    "p75": 406.03,
+    "p95": 581.9,
+    "p99": 648.51,
+    "min": 57.17,
+    "max": 657.85,
+    "mean": 289.13
+   }
+  },
+  "capacitor": {
+   "count": 24,
+   "area_px": {
+    "p1": 4388.47,
+    "p5": 6996.13,
+    "p25": 14448.9,
+    "p50": 337
+
+=== find_small_boxes ===
+{
+ "thresholds": {
+  "min_side_px": 8.0,
+  "min_relative_area": 0.0001
+ },
+ "total_annotations_checked": 1330,
+ "flagged_count": 0,
+ "flagged_fraction": 0.0,
+ "flagged_by_category": {},
+ "top_images": [],
+ "smallest_examples": []
+}
+
+=== class_distribution ===
+{
+ "instances_per_class": {
+  "ic_chip": 709,
+  "capacitor": 24,
+  "resistor": 191,
+  "connector": 406
+ },
+ "share_per_class": {
+  "ic_chip": 0.5331,
+  "capacitor": 0.018,
+  "resistor": 0.1436,
+  "connector": 0.3053
+ },
+ "images_containing_class": {
+  "ic_chip": 123,
+  "capacitor": 13,
+  "resistor": 76,
+  "connector": 107
+ },
+ "imbalance_ratio_max_over_min": 29.54,
+ "normalized_entropy": 0.7565,
+ "minority_classes(<20% of majority)": [
+  "capacitor"
+ ],
+ "images_without_annotations": 16,
+ "total_images": 160,
+ "total_annotations": 1330
+}
+
+=== find_annotation_anomalies ===
+{
+ "thresholds": {
+  "duplicate_iou": 0.9,
+  "max_aspect_ratio": 10.0,
+  "min_score": 0.35,
+  "large_fraction": 0.3
+ },
+ "counts": {
+  "low_confidence": 1091,
+  "mask_much_smaller_than_box": 9,
+  "extreme_aspect_ratio": 11
+ },
+ "examples": {
+  "low_confidence": [
+   {
+    "annotation_id": 2,
+    "image": "pcb_00001.jpg",
+    "category": "ic_chip",
+    "bbox_xywh": [
+     428.6,
+     623.0,
+     201.4,
+     224.0
+    ],
+    "bbox_area_px": 45121.9,
+    "relative_area": 0.042612,
+    "score": 0.2797
+   },
+   {
+    "annotation_id": 3,
+    "image": "pcb_00001.jpg",
+    "category": "ic_chip",
+    "bbox_xywh": [
+     665.1,
+     659.7,
+     98.0,
+     176.1
+    ],
+    "bbox_area_px": 17250.6,
+    "relative_area": 0.016291,
+    "score": 0.2636
+   },
+   {
+    "annotation_id": 4,
+    "image": "pcb_00002.jpg",
+    "category": "connector",
+    "bbox_xywh": [
+     796.0,
+     430.8,
+     133.2,
+     336.0
+    ],
+    "bbox_area_px": 44770.0,
+    "relative_area": 0.050465,
+    "score": 0.2817
+   },
+   {
+    "annotation_id": 5,
+    "image": "pcb_00002.jpg",
+    "category": "resistor",
+    "bbox_xywh": [
+     379.8,
+     287.9,
+     117.3,
+     217.9
+    ],
+    "bbox_area_px": 25561.2,
+    "relative_area": 0.028813,
+    "score": 0.2613
+   },
+   {
+    "annotation_id": 8,
+    "image": "pcb_00003.jpg",
+    "category": "ic_chip",
+    "bbox_xywh": [
+     813.6,
+     1135.0,
+     99.6,
+     100.2
+    ],
+    "bbox_area_px": 9983.9,
+    "relative_area": 0.003571,
+    "score": 0.3371
+   },
+   {
+    "annotation_id": 9,
+    "image": "pcb_00003.jpg",
+    "category": "ic_chip",
+    "bbox_xywh": [
+     141.1,
+     293.7,
+     100.3,
+     100.4
+    ],
+    "bbox_area_px": 10074.1,
+    "relative_area": 0.003604,
+    "score": 0.3218
+   },
+   {
+    "annotation_id": 10,
+    "image": "pcb_00003.jpg",
+    "category": "ic_chip",
+    "bbox_xywh": [
+     1968.8,
+     347.7,
+     79.2,
+     96.2
+    ],
+    "bbox_area_px": 7623.1,
+    "relative_area": 0.002727,
+    "score": 0.2931
+   },
+   {
+    "annotation_id": 11,
+    "image": "pcb_00003.jpg",
+    "category": "ic_chip",
+    "bbox_xywh": [
+     1945.5,
+     799.2,
+     101.8,
+     102.0
+    ],
+    "bbox_area_px": 10378.5,
+    "relative_area": 0.003713,
+    "score": 0.2789
+   },
+   {
+    "annotation_id": 12,
+    "image": "pcb_00003.jpg",
+    "category": "connector",
+    "bbox_xywh": [
+     1526.9,
+     0.0,
+     520.4,
+     29.6
+    ],
+    "bbox_area_px": 15425.2,
+    "relative_area": 0.005518,
+    "score": 0.2752
+   },
+   {
+    "annotation_id": 13,
+    "image": "pcb_00003.jpg",
+    "category": "connector",
+    "bbox_xywh": [
+     0.3,
+     649.1,
+     873.9,
+     174.4
+    ],
+    "bbox_area_px": 152434.4,
+    "relative_area": 0.054528,
+    "score": 0.2735
+   },
+   {
+    "annotation_id": 14,
+    "image": "pcb_00003.jpg",
+    "category": "connector",
+    "bbox_xywh": [
+     0.7,
+     649.5,
+     874.1,
+     82.4
+    ],
+    "bbox_area_px": 71988.4,
+    "relative_area": 0.025751,
+    "score": 0.2558
+   },
+   {
+    "annotation_id": 16,
+    "i
+
+=== image_report ===
+{
+ "image": {
+  "id": 1,
+  "file_name": "pcb_00001.jpg",
+  "width": 1156,
+  "height": 916,
+  "license": 1,
+  "source_url": "https://commons.wikimedia.org/wiki/File:%22LES_ROUTES_DE_L%27INFO...%22_-_%22THE_ROADS_OF_THE_INFORMATION...%22_(3909736372).jpg"
+ },
+ "num_annotations": 3,
+ "per_class": {
+  "ic_chip": 3
+ },
+ "annotations": [
+  {
+   "annotation_id": 1,
+   "image": "pcb_00001.jpg",
+   "category": "ic_chip",
+   "bbox_xywh": [
+    500.2,
+    92.8,
+    560.6,
+    243.3
+   ],
+   "bbox_area_px": 136402.0,
+   "relative_area": 0.128815,
+   "score": 0.4484
+  },
+  {
+   "annotation_id": 2,
+   "image": "pcb_00001.jpg",
+   "category": "ic_chip",
+   "bbox_xywh": [
+    428.6,
+    623.0,
+    201.4,
+    224.0
+   ],
+   "bbox_area_px": 45121.9,
+   "relative_area": 0.042612,
+   "score": 0.2797
+  },
+  {
+   "annotation_id": 3,
+   "image": "pcb_00001.jpg",
+   "category": "ic_chip",
+   "bbox_xywh": [
+    665.1,
+    659.7,
+    98.0,
+    176.1
+   ],
+   "bbox_area_px": 17250.6,
+   "relative_area": 0.016291,
+   "score": 0.2636
+  }
+ ]
+}
+
+=== training_summary ===
+{
+ "epochs_run": 68,
+ "best_epoch": 55,
+ "best_val_loss": 4.03199,
+ "best_val_mAP50": 0.01896,
+ "final": {
+  "epoch": 67,
+  "train_loss": 2.67382,
+  "val_loss": 4.07275,
+  "val_mAP50": 0.01896,
+  "lr": 0.00013630363898154205
+ },
+ "epochs_since_best": 12,
+ "generalization_gap_first_last": [
+  5.0537,
+  1.3989
+ ],
+ "last5_trend": {
+  "val_loss_change": -0.0407,
+  "train_loss_change": -0.007
+ },
+ "overfitting_signal": false,
+ "per_class_AP50_at_best": {
+  "ic_chip": 0.0474,
+  "capacitor": 0.0,
+  "resistor": 0.0001,
+  "connector": 0.0016
+ }
+}
+

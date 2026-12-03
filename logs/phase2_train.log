@@ -1,0 +1,75 @@
+2026-12-03 15:41:55,658 INFO Device: cuda | run dir: runs/pcb_v1
+2026-12-03 15:41:56,058 INFO Train 128 / val 32 images, 4 classes: ['ic_chip', 'capacitor', 'resistor', 'connector']
+2026-12-03 15:41:56,413 INFO PCBNet parameters: 6.80M
+/usr/local/lib/python3.13/dist-packages/torch/optim/lr_scheduler.py:227: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn(
+2026-12-03 15:42:13,526 INFO epoch   0 | train 11.8082 | val 16.8618 | mAP50 0.0000 | lr 7.50e-04 | 16s *
+2026-12-03 15:42:28,351 INFO epoch   1 | train 8.2481 | val 7.3954 | mAP50 0.0000 | lr 1.42e-03 | 15s *
+2026-12-03 15:42:42,901 INFO epoch   2 | train 4.9479 | val 6.0932 | mAP50 0.0000 | lr 2.00e-03 | 14s *
+2026-12-03 15:42:57,391 INFO epoch   3 | train 4.6057 | val 5.9031 | mAP50 0.0000 | lr 2.00e-03 | 14s *
+2026-12-03 15:43:11,164 INFO epoch   4 | train 4.2941 | val 5.3002 | mAP50 0.0001 | lr 2.00e-03 | 14s *
+2026-12-03 15:43:25,160 INFO epoch   5 | train 4.1824 | val 4.9557 | mAP50 0.0001 | lr 1.99e-03 | 14s *
+2026-12-03 15:43:39,195 INFO epoch   6 | train 4.0801 | val 4.5909 | mAP50 0.0001 | lr 1.99e-03 | 14s *
+2026-12-03 15:43:52,901 INFO epoch   7 | train 4.0267 | val 4.5693 | mAP50 0.0002 | lr 1.98e-03 | 14s *
+2026-12-03 15:44:06,661 INFO epoch   8 | train 4.0370 | val 4.5607 | mAP50 0.0001 | lr 1.97e-03 | 14s *
+2026-12-03 15:44:20,075 INFO epoch   9 | train 3.9740 | val 4.6872 | mAP50 0.0001 | lr 1.96e-03 | 13s
+2026-12-03 15:44:34,257 INFO epoch  10 | train 3.8845 | val 4.5516 | mAP50 0.0002 | lr 1.95e-03 | 14s *
+2026-12-03 15:44:48,653 INFO epoch  11 | train 3.9325 | val 4.6783 | mAP50 0.0011 | lr 1.93e-03 | 14s
+2026-12-03 15:45:02,937 INFO epoch  12 | train 3.8056 | val 4.6479 | mAP50 0.0039 | lr 1.92e-03 | 14s
+2026-12-03 15:45:17,421 INFO epoch  13 | train 3.8183 | val 4.5179 | mAP50 0.0035 | lr 1.90e-03 | 14s *
+2026-12-03 15:45:31,370 INFO epoch  14 | train 3.7189 | val 4.6259 | mAP50 0.0013 | lr 1.88e-03 | 14s
+2026-12-03 15:45:45,302 INFO epoch  15 | train 3.8962 | val 4.5616 | mAP50 0.0036 | lr 1.86e-03 | 14s
+2026-12-03 15:45:59,205 INFO epoch  16 | train 3.7153 | val 4.4643 | mAP50 0.0049 | lr 1.84e-03 | 14s *
+2026-12-03 15:46:11,964 INFO epoch  17 | train 3.6791 | val 4.4665 | mAP50 0.0037 | lr 1.82e-03 | 13s
+2026-12-03 15:46:25,770 INFO epoch  18 | train 3.5961 | val 4.4165 | mAP50 0.0050 | lr 1.80e-03 | 14s *
+2026-12-03 15:46:39,108 INFO epoch  19 | train 3.6475 | val 4.4741 | mAP50 0.0067 | lr 1.77e-03 | 13s
+2026-12-03 15:46:53,576 INFO epoch  20 | train 3.5971 | val 4.5168 | mAP50 0.0020 | lr 1.74e-03 | 14s
+2026-12-03 15:47:07,797 INFO epoch  21 | train 3.6622 | val 4.4798 | mAP50 0.0008 | lr 1.72e-03 | 14s
+2026-12-03 15:47:22,172 INFO epoch  22 | train 3.6815 | val 4.4001 | mAP50 0.0063 | lr 1.69e-03 | 14s *
+2026-12-03 15:47:36,170 INFO epoch  23 | train 3.5636 | val 4.4320 | mAP50 0.0081 | lr 1.66e-03 | 14s
+2026-12-03 15:47:49,970 INFO epoch  24 | train 3.5369 | val 4.3599 | mAP50 0.0094 | lr 1.63e-03 | 14s *
+2026-12-03 15:48:03,786 INFO epoch  25 | train 3.5572 | val 4.4163 | mAP50 0.0070 | lr 1.60e-03 | 14s
+2026-12-03 15:48:16,979 INFO epoch  26 | train 3.5131 | val 4.3767 | mAP50 0.0099 | lr 1.56e-03 | 13s
+2026-12-03 15:48:30,478 INFO epoch  27 | train 3.4185 | val 4.2684 | mAP50 0.0089 | lr 1.53e-03 | 14s *
+2026-12-03 15:48:43,569 INFO epoch  28 | train 3.4332 | val 4.3032 | mAP50 0.0080 | lr 1.49e-03 | 13s
+2026-12-03 15:48:57,722 INFO epoch  29 | train 3.4677 | val 4.3772 | mAP50 0.0092 | lr 1.46e-03 | 14s
+2026-12-03 15:49:11,890 INFO epoch  30 | train 3.3397 | val 4.3978 | mAP50 0.0046 | lr 1.42e-03 | 14s
+2026-12-03 15:49:26,074 INFO epoch  31 | train 3.4091 | val 4.3456 | mAP50 0.0082 | lr 1.38e-03 | 14s
+2026-12-03 15:49:39,994 INFO epoch  32 | train 3.3522 | val 4.2832 | mAP50 0.0091 | lr 1.35e-03 | 14s
+2026-12-03 15:49:53,623 INFO epoch  33 | train 3.2723 | val 4.3818 | mAP50 0.0093 | lr 1.31e-03 | 14s
+2026-12-03 15:50:07,363 INFO epoch  34 | train 3.2759 | val 4.2556 | mAP50 0.0098 | lr 1.27e-03 | 14s *
+2026-12-03 15:50:20,285 INFO epoch  35 | train 3.3628 | val 4.2587 | mAP50 0.0064 | lr 1.23e-03 | 13s
+2026-12-03 15:50:33,257 INFO epoch  36 | train 3.3319 | val 4.3032 | mAP50 0.0083 | lr 1.19e-03 | 13s
+2026-12-03 15:50:46,810 INFO epoch  37 | train 3.3187 | val 4.3056 | mAP50 0.0059 | lr 1.15e-03 | 14s
+2026-12-03 15:51:00,899 INFO epoch  38 | train 3.1521 | val 4.2642 | mAP50 0.0054 | lr 1.11e-03 | 14s
+2026-12-03 15:51:15,440 INFO epoch  39 | train 3.2085 | val 4.2323 | mAP50 0.0111 | lr 1.07e-03 | 14s *
+2026-12-03 15:51:29,540 INFO epoch  40 | train 3.0621 | val 4.2326 | mAP50 0.0081 | lr 1.03e-03 | 14s
+2026-12-03 15:51:44,026 INFO epoch  41 | train 3.1443 | val 4.1815 | mAP50 0.0105 | lr 9.90e-04 | 14s *
+2026-12-03 15:51:57,591 INFO epoch  42 | train 2.9879 | val 4.1926 | mAP50 0.0068 | lr 9.49e-04 | 14s
+2026-12-03 15:52:11,271 INFO epoch  43 | train 3.0275 | val 4.2137 | mAP50 0.0148 | lr 9.09e-04 | 14s
+2026-12-03 15:52:24,208 INFO epoch  44 | train 3.0428 | val 4.2471 | mAP50 0.0087 | lr 8.69e-04 | 13s
+2026-12-03 15:52:37,559 INFO epoch  45 | train 3.0984 | val 4.1449 | mAP50 0.0100 | lr 8.29e-04 | 13s *
+2026-12-03 15:52:51,256 INFO epoch  46 | train 2.9589 | val 4.1167 | mAP50 0.0122 | lr 7.90e-04 | 14s *
+2026-12-03 15:53:05,210 INFO epoch  47 | train 2.9338 | val 4.1476 | mAP50 0.0075 | lr 7.51e-04 | 14s
+2026-12-03 15:53:19,488 INFO epoch  48 | train 2.9789 | val 4.1417 | mAP50 0.0142 | lr 7.12e-04 | 14s
+2026-12-03 15:53:33,645 INFO epoch  49 | train 2.8994 | val 4.0920 | mAP50 0.0108 | lr 6.74e-04 | 14s *
+2026-12-03 15:53:47,677 INFO epoch  50 | train 2.8672 | val 4.1244 | mAP50 0.0134 | lr 6.36e-04 | 14s
+2026-12-03 15:54:01,309 INFO epoch  51 | train 2.7990 | val 4.1314 | mAP50 0.0117 | lr 5.99e-04 | 14s
+2026-12-03 15:54:14,910 INFO epoch  52 | train 2.7945 | val 4.1098 | mAP50 0.0147 | lr 5.62e-04 | 14s
+2026-12-03 15:54:27,878 INFO epoch  53 | train 2.8472 | val 4.1001 | mAP50 0.0134 | lr 5.27e-04 | 13s
+2026-12-03 15:54:41,321 INFO epoch  54 | train 2.7719 | val 4.0748 | mAP50 0.0128 | lr 4.92e-04 | 13s *
+2026-12-03 15:54:55,185 INFO epoch  55 | train 2.7193 | val 4.0320 | mAP50 0.0123 | lr 4.58e-04 | 14s *
+2026-12-03 15:55:09,298 INFO epoch  56 | train 2.6902 | val 4.0708 | mAP50 0.0146 | lr 4.25e-04 | 14s
+2026-12-03 15:55:23,439 INFO epoch  57 | train 2.6374 | val 4.0946 | mAP50 0.0134 | lr 3.93e-04 | 14s
+2026-12-03 15:55:37,607 INFO epoch  58 | train 2.7151 | val 4.0957 | mAP50 0.0121 | lr 3.62e-04 | 14s
+2026-12-03 15:55:51,733 INFO epoch  59 | train 2.7294 | val 4.1048 | mAP50 0.0160 | lr 3.32e-04 | 14s
+2026-12-03 15:56:05,464 INFO epoch  60 | train 2.7467 | val 4.0756 | mAP50 0.0186 | lr 3.03e-04 | 14s
+2026-12-03 15:56:19,248 INFO epoch  61 | train 2.7283 | val 4.0821 | mAP50 0.0142 | lr 2.75e-04 | 14s
+2026-12-03 15:56:32,379 INFO epoch  62 | train 2.6728 | val 4.1284 | mAP50 0.0153 | lr 2.49e-04 | 13s
+2026-12-03 15:56:45,485 INFO epoch  63 | train 2.6808 | val 4.1135 | mAP50 0.0189 | lr 2.24e-04 | 13s
+2026-12-03 15:56:58,950 INFO epoch  64 | train 2.6688 | val 4.0735 | mAP50 0.0171 | lr 2.00e-04 | 14s
+2026-12-03 15:57:13,154 INFO epoch  65 | train 2.6766 | val 4.0840 | mAP50 0.0176 | lr 1.77e-04 | 14s
+2026-12-03 15:57:27,622 INFO epoch  66 | train 2.6938 | val 4.0745 | mAP50 0.0174 | lr 1.56e-04 | 14s
+2026-12-03 15:57:41,826 INFO epoch  67 | train 2.6738 | val 4.0728 | mAP50 0.0190 | lr 1.36e-04 | 14s
+2026-12-03 15:57:41,826 INFO Early stopping: no val-loss improvement for 12 epochs
+2026-12-03 15:57:41,831 INFO Done. Best epoch 55 (val loss 4.0320). Logs in runs/pcb_v1

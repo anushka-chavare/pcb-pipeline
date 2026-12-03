@@ -13,6 +13,7 @@ transformers==4.49.0
 torch==2.6.0
 torchvision==0.21.0
 tensorboard==2.19.0
+standard-imghdr==3.13.0      # imghdr was removed in Python 3.13; TensorBoard imports it
 
 # Phase 3 - LLM auditor
 openai==1.60.0

@@ -1,0 +1,13 @@
+{
+  "best_epoch": 55,
+  "best_val_loss": 4.03199303150177,
+  "epochs_run": 68,
+  "early_stopped": true,
+  "params_millions": 6.799,
+  "class_names": [
+    "ic_chip",
+    "capacitor",
+    "resistor",
+    "connector"
+  ]
+}

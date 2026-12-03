@@ -48,7 +48,7 @@ PROVIDERS = {
     "gemini": {
         "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
         "key_env": "GEMINI_API_KEY",
-        "chat_model": "gemini-3.8-flash",
+        "chat_model": "gemini-flash-lite-latest",
         "embed_model": "gemini-embedding-001",
     },
     "openai": {

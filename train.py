@@ -289,6 +289,11 @@ class PCBNet(nn.Module):
         for m in self.modules():
             if isinstance(m, ResidualBlock):
                 nn.init.zeros_(m.conv2[1].weight)
+        # Output layers start near zero: Kaiming init on a 1x1 conv with only
+        # C outputs gives huge initial logits and an exploding focal loss.
+        for head in self.heads.values():
+            nn.init.normal_(head[-1].weight, std=0.01)
+            nn.init.zeros_(head[-1].bias)
         # Focal-loss prior: initial heatmap probability ~0.1.
         nn.init.constant_(self.heads["heatmap"][-1].bias, -2.19)
 

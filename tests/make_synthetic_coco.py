@@ -1,4 +1,3 @@
-tests/
 """Generate a small synthetic "PCB" COCO dataset for smoke tests.
 
 Draws coloured component-like shapes on green boards, writes a valid COCO

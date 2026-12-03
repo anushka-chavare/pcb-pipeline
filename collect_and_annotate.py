@@ -37,7 +37,7 @@ LOG = logging.getLogger("collect_and_annotate")
 
 USER_AGENT = (
     "PCBDatasetResearchBot/1.0 (educational AI internship project; "
-    "contact: anushkachavare25@gmail.com)"
+    "contact: set-your-email@example.com)"
 )
 
 # Canonical class name -> Grounding DINO text prompt(s).
@@ -96,6 +96,32 @@ def limit_size(img: np.ndarray, max_side: int) -> np.ndarray:
 # --------------------------------------------------------------------------
 # Scraping
 # --------------------------------------------------------------------------
+RETRY_STATUSES = (429, 500, 502, 503, 504)
+
+
+def with_backoff(call, what: str, retries: int = 6, base_s: float = 5.0):
+    """Run ``call()`` (returning a Playwright response) with back-off.
+
+    Wikimedia answers bursts - especially from shared cloud IPs such as
+    Colab - with HTTP 429. We honour ``Retry-After`` when present and
+    otherwise wait 5, 10, 20, 40 ... seconds before trying again.
+    """
+    resp = None
+    for attempt in range(retries + 1):
+        resp = call()
+        status = None if resp is None else resp.status
+        if status not in RETRY_STATUSES:
+            return resp
+        if attempt == retries:
+            break
+        header = (resp.headers or {}).get("retry-after", "")
+        wait = (float(header) if header.replace(".", "", 1).isdigit()
+                else base_s * 2 ** attempt)
+        wait = min(wait, 120.0)
+        LOG.warning("%s -> HTTP %s, retrying in %.0fs (%d/%d)", what,
+                    status, wait, attempt + 1, retries)
+        time.sleep(wait)
+    return resp
 @dataclass
 class Candidate:
     """An image URL discovered by a scraper, plus provenance metadata."""
@@ -124,7 +150,7 @@ class ScrapeConfig:
     bing_queries: list[str] = field(
         default_factory=lambda: list(DEFAULT_BING_QUERIES))
     max_category_depth: int = 1
-    delay_s: float = 0.5
+    delay_s: float = 1.5
     headless: bool = True
 
 
@@ -153,8 +179,10 @@ class CommonsScraper:
         pages_seen = 0
         while url and pages_seen < 20:
             LOG.info("Visiting %s", url)
-            resp = self.page.goto(url, wait_until="domcontentloaded",
-                                  timeout=60_000)
+            resp = with_backoff(
+                lambda: self.page.goto(url, wait_until="domcontentloaded",
+                                       timeout=60_000),
+                f"category page {category}")
             if resp is None or resp.status >= 400:
                 LOG.warning("Category %s not reachable (%s)", category,
                             None if resp is None else resp.status)
@@ -188,8 +216,10 @@ class CommonsScraper:
                 "iiprop": "url|size|mime|extmetadata",
                 "titles": "|".join(batch),
             }
-            resp = self.request.get(f"{self.BASE}/w/api.php", params=params,
-                                    timeout=60_000)
+            resp = with_backoff(
+                lambda: self.request.get(f"{self.BASE}/w/api.php",
+                                         params=params, timeout=60_000),
+                "imageinfo API")
             if not resp.ok:
                 LOG.warning("imageinfo request failed: %s", resp.status)
                 continue
@@ -313,7 +343,8 @@ def _download(request, cand: Candidate, cfg: ScrapeConfig, img_dir: Path,
               hashes: list[int], index: int) -> dict[str, Any] | None:
     """Download, verify, de-duplicate and store a single candidate."""
     try:
-        resp = request.get(cand.url, timeout=60_000)
+        resp = with_backoff(lambda: request.get(cand.url, timeout=60_000),
+                            f"download {cand.url[-60:]}", retries=4)
     except Exception as exc:  # network errors are expected; skip them
         LOG.debug("download failed %s: %s", cand.url, exc)
         return None

@@ -1,3 +1,4 @@
+test/
 """Geometry tests: boxes/masks must follow the pixels under every transform.
 
 Run:  python tests/test_geometry.py      (or: pytest tests/)

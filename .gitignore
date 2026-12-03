@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.auditor_cache/
+data/images/
+data_synth/
+runs/*/last.pt
+runs/*/best.pt
+.env
+.ipynb_checkpoints/

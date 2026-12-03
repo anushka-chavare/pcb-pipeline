@@ -1,0 +1,22 @@
+# Exact pins for every direct dependency (Python 3.10 - 3.13).
+# After a successful install, run `pip freeze > requirements.lock` to also
+# freeze the transitive dependencies of your environment.
+
+# Phase 1 - collection, annotation, preprocessing
+playwright==1.50.0
+opencv-python-headless==4.11.0.86
+numpy==2.1.3
+pillow==11.1.0
+transformers==4.49.0
+
+# Phase 2 - training + tracking
+torch==2.6.0
+torchvision==0.21.0
+tensorboard==2.19.0
+
+# Phase 3 - LLM auditor
+openai==1.60.0
+httpx==0.28.1
+
+# Tests
+pytest==8.3.4
